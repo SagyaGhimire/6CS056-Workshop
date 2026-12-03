@@ -50,4 +50,4 @@
         </p>
 
     </div>
-</x-layout>
+</x-layouts.app>
