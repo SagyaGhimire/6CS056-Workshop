@@ -3,18 +3,25 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class CourseController extends Controller
 {
     // Display courses
-    public function index()
+    public function index(Request $request)
     {
-        if (auth()->user()->role === 'admin') {
+        // Get the currently logged-in user
+        /** @var User $user */
+        $user = $request->user();
+
+        if ($user->role === 'admin') {
+            // Admin can see all courses
             $courses = Course::all();
         } else {
-            $courses = auth()->user()->courses;
+            // Normal user can see only their own courses
+            $courses = $user->courses;
         }
 
         return view('course.list', compact('courses'));
