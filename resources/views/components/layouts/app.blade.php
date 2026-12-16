@@ -7,19 +7,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>{{ $title }} | Training Institute</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <title>{{ $title }} | Training Institute</title>
 </head>
 
-<body>
+<body class="min-h-screen flex flex-col bg-[#F8F1E3] text-[#4A3025]">
 
     <x-navbar />
 
-    <main class="container">
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
         <x-alert />
 
         {{ $slot }}
+
     </main>
 
     <x-footer />

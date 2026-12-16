@@ -30,10 +30,19 @@
     min="0"
 />
 
-<div class="form-group">
-    <label for="difficulty">Difficulty</label>
+{{-- Difficulty dropdown --}}
+<div class="mb-5">
 
-    <select id="difficulty" name="difficulty">
+    <label for="difficulty"
+           class="block mb-2 text-sm font-semibold text-[#4A3025]">
+        Difficulty
+    </label>
+
+    <select
+        id="difficulty"
+        name="difficulty"
+        class="w-full rounded-lg border border-[#D8C9B8] bg-white px-4 py-2.5 text-[#4A3025] focus:outline-none focus:ring-2 focus:ring-[#78845A] focus:border-[#78845A] transition"
+    >
         <option value="">Select Difficulty</option>
 
         <option value="Easy"
@@ -53,24 +62,36 @@
     </select>
 
     @error('difficulty')
-        <p class="error">{{ $message }}</p>
+        <p class="mt-2 text-sm font-medium text-red-700">
+            {{ $message }}
+        </p>
     @enderror
+
 </div>
 
-<div class="form-group">
+{{-- Active checkbox --}}
+<div class="mb-5">
+
     <input type="hidden" name="is_active" value="0">
 
-    <label>
+    <label class="flex items-center gap-3 text-sm font-semibold text-[#4A3025]">
+
         <input
             type="checkbox"
             name="is_active"
             value="1"
+            class="h-4 w-4 accent-[#78845A]"
             {{ old('is_active', $course->is_active ?? true) ? 'checked' : '' }}
         >
+
         Active
+
     </label>
 
     @error('is_active')
-        <p class="error">{{ $message }}</p>
+        <p class="mt-2 text-sm font-medium text-red-700">
+            {{ $message }}
+        </p>
     @enderror
+
 </div>

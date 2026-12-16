@@ -1,49 +1,55 @@
 
-<nav class="navbar">
+<nav class="bg-[#4A3025] text-[#F8F1E3] shadow-md">
 
-    <a href="{{ url('/') }}" class="brand">
-        Training Institute
-    </a>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
 
-    <div>
+        {{-- Website brand --}}
+        <a href="{{ url('/') }}"
+           class="text-lg sm:text-xl font-bold text-[#F4B183] hover:text-[#F8F1E3] transition">
+            Training Institute
+        </a>
 
-        {{-- Show these links when user is logged out --}}
-        @guest
+        <div class="flex flex-wrap items-center gap-3 sm:gap-6">
 
-            <a href="{{ route('register') }}">
-                Register
-            </a>
+            @guest
 
-            <a href="{{ route('login') }}">
-                Login
-            </a>
+                <a href="{{ route('register') }}"
+                   class="text-sm sm:text-base hover:text-[#F4B183] transition">
+                    Register
+                </a>
 
-        @endguest
+                <a href="{{ route('login') }}"
+                   class="text-sm sm:text-base hover:text-[#F4B183] transition">
+                    Login
+                </a>
 
+            @endguest
 
-        {{-- Show these links when user is logged in --}}
-        @auth
+            @auth
 
-            <a href="{{ route('students.index') }}"
-               class="{{ request()->routeIs('students.*') ? 'active' : '' }}">
-                Students
-            </a>
+                <a href="{{ route('students.index') }}"
+                   class="text-sm sm:text-base hover:text-[#F4B183] transition {{ request()->routeIs('students.*') ? 'text-[#F4B183] font-bold' : '' }}">
+                    Students
+                </a>
 
-            <a href="{{ route('courses.index') }}"
-               class="{{ request()->routeIs('courses.*') ? 'active' : '' }}">
-                Courses
-            </a>
+                <a href="{{ route('courses.index') }}"
+                   class="text-sm sm:text-base hover:text-[#F4B183] transition {{ request()->routeIs('courses.*') ? 'text-[#F4B183] font-bold' : '' }}">
+                    Courses
+                </a>
 
-            {{-- Logout form --}}
-            <form action="{{ route('logout') }}" method="POST" style="display: inline;">
-                @csrf
+                {{-- Logout form --}}
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
 
-                <button type="submit">
-                    Log Out
-                </button>
-            </form>
+                    <button type="submit"
+                            class="bg-[#F4B183] text-[#4A3025] px-3 sm:px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#E8A16F] transition">
+                        Log Out
+                    </button>
+                </form>
 
-        @endauth
+            @endauth
+
+        </div>
 
     </div>
 

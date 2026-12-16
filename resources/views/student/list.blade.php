@@ -1,17 +1,36 @@
 
 <x-layouts.app title="Students">
 
-    <h1>Students</h1>
+    {{-- Page heading --}}
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
 
-    <a href="{{ route('students.create') }}" class="btn">
-        Create Student
-    </a>
+        <div>
+            <h1 class="text-3xl font-bold text-[#4A3025]">
+                Students
+            </h1>
 
-    <br><br>
 
+        </div>
+
+        <a href="{{ route('students.create') }}"
+           class="inline-flex items-center justify-center bg-[#F4B183] text-[#4A3025] px-5 py-3 rounded-lg font-semibold hover:bg-[#E8A16F] transition shadow-sm">
+            + Create Student
+        </a>
+
+    </div>
+
+    
     {{-- Student Search --}}
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
+    <div
+        style="background: #FFFFFF; padding: 24px; margin-bottom: 32px; border: 1px solid #E8DFD0; border-radius: 14px; box-shadow: 0 2px 8px rgba(74, 48, 37, 0.05); box-sizing: border-box; width: 100%;"
+    >
+
+        <label
+            for="student-search"
+            style="display: block; margin-bottom: 12px; font-size: 15px; font-weight: 600; color: #4A3025;"
+        >
+            Search Students
+        </label>
 
         <input
             type="search"
@@ -20,55 +39,74 @@
             data-search-url="{{ route('students.data') }}"
             data-student-url="{{ url('/students') }}"
             data-csrf-token="{{ csrf_token() }}"
+            style="display: block; width: 100%; height: 48px; box-sizing: border-box; padding: 0 15px; border: 1px solid #D8C9B8; border-radius: 9px; background: #FDFBF7; color: #4A3025; font-size: 15px; outline: none;"
         >
+
     </div>
 
-    <br>
 
     {{-- Student Table --}}
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    <div class="bg-white rounded-xl shadow-sm border border-[#E8DFD0] overflow-x-auto">
 
-        <tbody id="student-table-body">
-        </tbody>
-    </table>
+        <table class="w-full text-left border-collapse">
 
-    <br>
+            <thead class="bg-[#4A3025] text-[#F8F1E3]">
 
+                <tr>
+                    <th class="px-5 py-4 font-semibold">ID</th>
+                    <th class="px-5 py-4 font-semibold">Name</th>
+                    <th class="px-5 py-4 font-semibold">Email</th>
+                    <th class="px-5 py-4 font-semibold">Phone</th>
+                    <th class="px-5 py-4 font-semibold">Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="student-table-body" class="divide-y divide-[#E8DFD0]">
+
+                <tr>
+                    <td colspan="5" class="px-5 py-6 text-center text-[#78845A]">
+                        Loading students...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    
     {{-- Pagination Controls --}}
-    <div class="pagination">
+    <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-4 mt-6 mb-8">
 
         <button
             type="button"
             id="student-previous"
-            class="btn"
+            style="background-color: #78845A; color: white; padding: 10px 22px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; min-width: 110px;"
             disabled
         >
             Previous
         </button>
 
-        <span id="student-page">
+        <span
+            id="student-page"
+            class="text-sm font-semibold text-[#4A3025]"
+        >
             Page 1 of 1
         </span>
 
         <button
             type="button"
             id="student-next"
-            class="btn"
+            style="background-color: #78845A; color: white; padding: 10px 22px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; min-width: 110px;"
             disabled
         >
             Next
         </button>
 
     </div>
+
 
     {{-- Student JavaScript --}}
     <script>
@@ -154,7 +192,7 @@
 
                 studentTableBody.innerHTML = `
                     <tr>
-                        <td colspan="5">
+                        <td colspan="5" class="px-5 py-6 text-center text-red-700">
                             Something went wrong while loading students.
                         </td>
                     </tr>
@@ -169,7 +207,9 @@
 
                 studentTableBody.innerHTML = `
                     <tr>
-                        <td colspan="5">No students found.</td>
+                        <td colspan="5" class="px-5 py-6 text-center text-[#78845A]">
+                            No students found.
+                        </td>
                     </tr>
                 `;
 
@@ -177,44 +217,68 @@
             }
 
             studentTableBody.innerHTML = students.map(student => `
-                <tr>
-                    <td>${escapeHTML(student.id)}</td>
-                    <td>${escapeHTML(student.name)}</td>
-                    <td>${escapeHTML(student.email)}</td>
-                    <td>${escapeHTML(student.phone)}</td>
+                <tr class="hover:bg-[#F8F1E3] transition">
 
-                    <td>
-                        <a href="${studentUrl}/${student.id}">
-                            View
-                        </a>
-
-                        <a href="${studentUrl}/${student.id}/edit">
-                            Edit
-                        </a>
-
-                        <form
-                            action="${studentUrl}/${student.id}"
-                            method="POST"
-                            style="display: inline;"
-                            onsubmit="return confirm('Are you sure you want to delete this student?')"
-                        >
-                            <input
-                                type="hidden"
-                                name="_token"
-                                value="${csrfToken}"
-                            >
-
-                            <input
-                                type="hidden"
-                                name="_method"
-                                value="DELETE"
-                            >
-
-                            <button type="submit">
-                                Delete
-                            </button>
-                        </form>
+                    <td class="px-5 py-4 text-[#4A3025]">
+                        ${escapeHTML(student.id)}
                     </td>
+
+                    <td class="px-5 py-4 font-semibold text-[#4A3025]">
+                        ${escapeHTML(student.name)}
+                    </td>
+
+                    <td class="px-5 py-4 text-[#6B6259]">
+                        ${escapeHTML(student.email)}
+                    </td>
+
+                    <td class="px-5 py-4 text-[#6B6259]">
+                        ${escapeHTML(student.phone)}
+                    </td>
+
+                    <td class="px-5 py-4">
+
+                        <div class="flex flex-wrap items-center gap-3">
+
+                            <a href="${studentUrl}/${student.id}"
+                               class="text-[#78845A] font-semibold hover:text-[#4A3025] transition">
+                                View
+                            </a>
+
+                            <a href="${studentUrl}/${student.id}/edit"
+                               class="text-[#A5683F] font-semibold hover:text-[#4A3025] transition">
+                                Edit
+                            </a>
+
+                            <form
+                                action="${studentUrl}/${student.id}"
+                                method="POST"
+                                class="inline"
+                                onsubmit="return confirm('Are you sure you want to delete this student?')"
+                            >
+
+                                <input
+                                    type="hidden"
+                                    name="_token"
+                                    value="${csrfToken}"
+                                >
+
+                                <input
+                                    type="hidden"
+                                    name="_method"
+                                    value="DELETE"
+                                >
+
+                                <button type="submit"
+                                        class="text-red-700 font-semibold hover:text-red-900 transition">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
                 </tr>
             `).join('');
         }

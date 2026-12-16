@@ -1,15 +1,36 @@
 
 <x-layouts.app title="Courses">
 
-    <h1>Courses</h1>
+    {{-- Page heading --}}
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
 
-    <a href="{{ route('courses.create') }}" class="btn">
-        Create New Course
-    </a>
+        <div>
+            <h1 class="text-3xl font-bold text-[#4A3025]">
+                Courses
+            </h1>
 
+           x
+        </div>
+
+        <a href="{{ route('courses.create') }}"
+           class="inline-flex items-center justify-center bg-[#F4B183] text-[#4A3025] px-5 py-3 rounded-lg font-semibold hover:bg-[#E8A16F] transition shadow-sm">
+            + Create New Course
+        </a>
+
+    </div>
+
+    
     {{-- Course Search --}}
-    <div class="form-group">
-        <label for="course-search">Search Courses</label>
+    <div
+        style="background: #FFFFFF; padding: 24px; margin-bottom: 32px; border: 1px solid #E8DFD0; border-radius: 14px; box-shadow: 0 2px 8px rgba(74, 48, 37, 0.05); box-sizing: border-box; width: 100%;"
+    >
+
+        <label
+            for="course-search"
+            style="display: block; margin-bottom: 12px; font-size: 15px; font-weight: 600; color: #4A3025;"
+        >
+            Search Courses
+        </label>
 
         <input
             type="search"
@@ -18,43 +39,80 @@
             data-search-url="{{ route('courses.search') }}"
             data-course-url="{{ url('/courses') }}"
             data-csrf-token="{{ csrf_token() }}"
+            style="display: block; width: 100%; height: 48px; box-sizing: border-box; padding: 0 15px; border: 1px solid #D8C9B8; border-radius: 9px; background: #FDFBF7; color: #4A3025; font-size: 15px; outline: none;"
         >
+
     </div>
 
-    <br><br>
 
     {{-- Course Results --}}
-    <div id="course-results">
+    <div id="course-results"
+         class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
         @forelse($courses as $course)
 
-            <div>
-                <h2>{{ $course->name }}</h2>
+            <div class="bg-white rounded-xl shadow-sm border border-[#E8DFD0] p-6 hover:shadow-md transition">
 
-                <p>Description: {{ $course->description }}</p>
-                <p>Duration: {{ $course->duration }} weeks</p>
-                <p>Fee: {{ $course->fee }}</p>
-                <p>Difficulty: {{ $course->difficulty }}</p>
-                <p>Active: {{ $course->is_active ? 'Yes' : 'No' }}</p>
+                <div class="flex items-start justify-between gap-3 mb-4">
 
-                <a href="{{ route('courses.show', $course) }}">
-                    View
-                </a>
+                    <h2 class="text-xl font-bold text-[#4A3025]">
+                        {{ $course->name }}
+                    </h2>
 
-                <a href="{{ route('courses.edit', $course) }}">
-                    Edit
-                </a>
+                    <span class="text-xs font-semibold px-3 py-1 rounded-full {{ $course->is_active ? 'bg-[#E5EBD8] text-[#4F6038]' : 'bg-[#FCE4DF] text-[#8B3528]' }}">
+                        {{ $course->is_active ? 'Active' : 'Inactive' }}
+                    </span>
 
-                <x-delete-form
-                    :action="route('courses.destroy', $course)"
-                />
+                </div>
 
-                <hr>
+                <p class="text-[#6B6259] mb-4">
+                    {{ $course->description }}
+                </p>
+
+                <div class="space-y-2 text-sm text-[#4A3025] mb-6">
+
+                    <p>
+                        <span class="font-semibold">Duration:</span>
+                        {{ $course->duration }} weeks
+                    </p>
+
+                    <p>
+                        <span class="font-semibold">Fee:</span>
+                        {{ $course->fee }}
+                    </p>
+
+                    <p>
+                        <span class="font-semibold">Difficulty:</span>
+                        {{ $course->difficulty }}
+                    </p>
+
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 border-t border-[#E8DFD0] pt-4">
+
+                    <a href="{{ route('courses.show', $course) }}"
+                       class="text-[#78845A] font-semibold hover:text-[#4A3025] transition">
+                        View
+                    </a>
+
+                    <a href="{{ route('courses.edit', $course) }}"
+                       class="text-[#A5683F] font-semibold hover:text-[#4A3025] transition">
+                        Edit
+                    </a>
+
+                    <x-delete-form
+                        :action="route('courses.destroy', $course)"
+                    />
+
+                </div>
+
             </div>
 
         @empty
 
-            <p>No courses found.</p>
+            <p class="col-span-full bg-white p-6 rounded-xl text-center text-[#6B6259] border border-[#E8DFD0]">
+                No courses found.
+            </p>
 
         @endforelse
 
@@ -114,7 +172,7 @@
                 if (courses.length === 0) {
 
                     courseResults.innerHTML =
-                        '<p>No courses found.</p>';
+                        '<p class="col-span-full bg-white p-6 rounded-xl text-center text-[#6B6259] border border-[#E8DFD0]">No courses found.</p>';
 
                     return;
                 }
@@ -135,7 +193,7 @@
                 console.error('Search error:', error);
 
                 courseResults.innerHTML =
-                    '<p>Something went wrong while searching courses.</p>';
+                    '<p class="col-span-full bg-white p-6 rounded-xl text-center text-red-700">Something went wrong while searching courses.</p>';
 
             }
         }
@@ -154,47 +212,83 @@
             };
 
             return `
-                <div>
-                    <h2>${escapeHTML(course.name)}</h2>
+                <div class="bg-white rounded-xl shadow-sm border border-[#E8DFD0] p-6 hover:shadow-md transition">
 
-                    <p>Description: ${escapeHTML(course.description)}</p>
-                    <p>Duration: ${escapeHTML(course.duration)} weeks</p>
-                    <p>Fee: ${Number(course.fee).toFixed(2)}</p>
-                    <p>Difficulty: ${escapeHTML(course.difficulty)}</p>
-                    <p>Active: ${course.is_active ? 'Yes' : 'No'}</p>
+                    <div class="flex items-start justify-between gap-3 mb-4">
 
-                    <a href="${courseUrl}/${course.id}">
-                        View
-                    </a>
+                        <h2 class="text-xl font-bold text-[#4A3025]">
+                            ${escapeHTML(course.name)}
+                        </h2>
 
-                    <a href="${courseUrl}/${course.id}/edit">
-                        Edit
-                    </a>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full ${course.is_active ? 'bg-[#E5EBD8] text-[#4F6038]' : 'bg-[#FCE4DF] text-[#8B3528]'}">
+                            ${course.is_active ? 'Active' : 'Inactive'}
+                        </span>
 
-                    <form
-                        action="${courseUrl}/${course.id}"
-                        method="POST"
-                        class="inline-form"
-                        onsubmit="return confirm('Are you sure you want to delete this record?')"
-                    >
-                        <input
-                            type="hidden"
-                            name="_token"
-                            value="${csrfToken}"
+                    </div>
+
+                    <p class="text-[#6B6259] mb-4">
+                        ${escapeHTML(course.description)}
+                    </p>
+
+                    <div class="space-y-2 text-sm text-[#4A3025] mb-6">
+
+                        <p>
+                            <span class="font-semibold">Duration:</span>
+                            ${escapeHTML(course.duration)} weeks
+                        </p>
+
+                        <p>
+                            <span class="font-semibold">Fee:</span>
+                            ${Number(course.fee).toFixed(2)}
+                        </p>
+
+                        <p>
+                            <span class="font-semibold">Difficulty:</span>
+                            ${escapeHTML(course.difficulty)}
+                        </p>
+
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 border-t border-[#E8DFD0] pt-4">
+
+                        <a href="${courseUrl}/${course.id}"
+                           class="text-[#78845A] font-semibold hover:text-[#4A3025] transition">
+                            View
+                        </a>
+
+                        <a href="${courseUrl}/${course.id}/edit"
+                           class="text-[#A5683F] font-semibold hover:text-[#4A3025] transition">
+                            Edit
+                        </a>
+
+                        <form
+                            action="${courseUrl}/${course.id}"
+                            method="POST"
+                            class="inline"
+                            onsubmit="return confirm('Are you sure you want to delete this record?')"
                         >
 
-                        <input
-                            type="hidden"
-                            name="_method"
-                            value="DELETE"
-                        >
+                            <input
+                                type="hidden"
+                                name="_token"
+                                value="${csrfToken}"
+                            >
 
-                        <button type="submit" class="btn">
-                            Delete
-                        </button>
-                    </form>
+                            <input
+                                type="hidden"
+                                name="_method"
+                                value="DELETE"
+                            >
 
-                    <hr>
+                            <button type="submit"
+                                    class="text-red-700 font-semibold hover:text-red-900 transition">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
                 </div>
             `;
         }
